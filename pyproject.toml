@@ -1,0 +1,57 @@
+[project]
+name = "llm-engineering-projects"
+version = "0.1.0"
+description = "Collection of small LLM engineering projects sharing a reusable Python package and uv environment."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic-settings",
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit",
+    "pytest",
+    "ruff",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_common"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "."]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific rules
+    "S",   # flake8-bandit security checks
+    "PTH", # prefer pathlib over os.path
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["llm_common", "projects", "scripts"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "SIM300"]
+"projects/**/test_*.py" = ["S101", "SIM300"]
+"projects/**/tests/**/*.py" = ["S101", "SIM300"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "projects"]
+pythonpath = ["."]
+addopts = ["--import-mode=importlib", "-q"]
